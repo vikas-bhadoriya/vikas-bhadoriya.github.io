@@ -2,366 +2,167 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className+=" js"</script>
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAFAFA">
 <title>WordPress Rescue Audit | Abandoned or Broken Sites</title>
 <meta name="description" content="Developer disappeared? A written five-day audit: what you own, what's broken, and two costed routes forward. From $400, credited against repairs.">
-<link rel="canonical" href="https://example.com/services/rescue-audit/">
-<meta name="robots" content="index,follow">
+<!-- site:head (managed by tools/sync.js) -->
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://vikas-bhadoriya.github.io/services/service-rescue-audit.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Vikas Bhadoriya">
+<meta property="og:url" content="https://vikas-bhadoriya.github.io/services/service-rescue-audit.html">
 <meta property="og:title" content="WordPress Rescue Audit | Abandoned or Broken Sites">
 <meta property="og:description" content="Find out what you actually own before spending anything else. Written audit in five working days, from $400.">
+<meta property="og:image" content="https://vikas-bhadoriya.github.io/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
---bg:#FAFAFA;--bg-2:#F1F1F1;--bg-3:#FFFFFF;--bg-4:#EAEAEA;
---dk:#0A0A0A;--dk-2:#141414;--dk-3:#1C1C1C;
---on-dk:#FFFFFF;--on-dk-2:#E4E4E4;--on-dk-3:#A5A5A5;
---line:rgba(0,0,0,.09);--line-2:rgba(0,0,0,.16);--line-3:rgba(0,0,0,.36);
---line-dk:rgba(255,255,255,.12);--line-dk-2:rgba(255,255,255,.24);
---text:#0A0A0A;--text-2:#545454;--text-3:#767676;
---serif:"Instrument Serif",Georgia,serif;
---sans:"Geist","Helvetica Neue",Arial,sans-serif;
---mono:"Geist Mono",ui-monospace,"SFMono-Regular",monospace;
---ease:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.4,.4,1);
---maxw:1360px;--gut:16px;--navh:62px;
-}
-@media(min-width:400px){:root{--gut:20px}}
-@media(min-width:760px){:root{--gut:clamp(28px,4vw,48px);--navh:74px}}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;
-scroll-padding-top:calc(var(--navh) + 18px)}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);
-font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
-overflow-x:clip;overflow-wrap:anywhere}
-@media(min-width:760px){body{font-size:17px;overflow-wrap:break-word}}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-background-image:linear-gradient(rgba(0,0,0,.026) 1px,transparent 1px),
-linear-gradient(90deg,rgba(0,0,0,.026) 1px,transparent 1px);background-size:56px 56px}
-@media(min-width:760px){body::before{background-size:76px 76px}}
-body.lock{overflow:hidden}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;height:auto;display:block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-ul{list-style:none}
-::selection{background:var(--dk);color:#FAFAFA}
-:focus-visible{outline:2px solid var(--dk);outline-offset:2px;border-radius:2px}
-.cta :focus-visible,.foot :focus-visible,.sec--dark :focus-visible{outline-color:#FFF}
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;
-padding-inline:var(--gut);position:relative;z-index:1}
-.skip{position:absolute;left:-9999px}
-.skip:focus{left:16px;top:12px;z-index:99;background:var(--dk);color:#FAFAFA;padding:10px 14px;border-radius:6px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
-color:var(--text-3);display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.eyebrow::before{content:"";width:24px;height:1px;background:var(--line-3);flex:none}
-@media(min-width:760px){.eyebrow{font-size:12px;letter-spacing:.22em;gap:12px;margin-bottom:26px}}
-.h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,7.2vw,54px);
-line-height:1.08;letter-spacing:-.01em}
-.h2 br{display:none}
-@media(min-width:800px){.h2{line-height:1.04}.h2 br{display:inline}}
-.lede{font-size:16px;line-height:1.75;color:var(--text-2);max-width:60ch}
-@media(min-width:760px){.lede{font-size:18px}}
-.t-md{font-family:var(--sans);font-weight:500;letter-spacing:-.012em;line-height:1.22}
-.num{font-family:var(--sans);font-weight:500;letter-spacing:-.028em;
-font-variant-numeric:tabular-nums;line-height:1}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-font-size:15px;font-weight:500;padding:13px 22px;border-radius:100px;
-border:1px solid transparent;text-align:center;min-height:48px;max-width:100%;
-transition:transform .25s var(--spring),box-shadow .3s var(--ease),background .2s,border-color .2s}
-@media(min-width:760px){.btn{font-size:16px;padding:16px 30px;gap:10px}}
-.btn--primary{background:var(--dk);color:#FAFAFA}
-.btn--ghost{border-color:var(--line-2);color:var(--text)}
-.btn .ar{flex:none;transition:transform .25s var(--spring)}
-@media(hover:hover) and (pointer:fine){
-.btn--primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.22)}
-.btn--ghost:hover{border-color:var(--dk);transform:translateY(-2px)}
-.btn:hover .ar{transform:translateX(4px)}}
-
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;
-background:rgba(250,250,250,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav__in{display:flex;align-items:center;justify-content:space-between;gap:10px;
-height:var(--navh);max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
-.nav__mark{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;padding-block:9px}
-@media(min-width:760px){.nav__mark{font-size:13px;letter-spacing:.12em;gap:10px}}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--dk);flex:none;animation:pulse 2.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.nav__links{display:none;gap:28px;font-size:15px;color:var(--text-2)}
-.nav__links a{position:relative;padding:4px 0;white-space:nowrap}
-.nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
-background:var(--dk);transition:width .3s var(--ease)}
-.nav__links a[aria-current="page"]{color:var(--text)}
-.nav__links a[aria-current="page"]::after{width:100%}
-@media(hover:hover){.nav__links a:hover{color:var(--text)}.nav__links a:hover::after{width:100%}}
-.nav__cta{display:none}
-.nav .btn{padding:10px 18px;font-size:14px;min-height:42px;white-space:nowrap}
-@media(min-width:1020px){.nav__links{display:flex}.nav__cta{display:inline-flex}}
-.burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;
-align-items:center;gap:6px;margin-right:-10px;flex:none}
-.burger span{display:block;width:21px;height:1.5px;background:var(--dk);border-radius:2px;
-transition:transform .3s var(--ease)}
-.burger[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-@media(min-width:1020px){.burger{display:none}}
-.mnav{position:fixed;inset:var(--navh) 0 0;z-index:55;background:var(--bg);
-padding:26px var(--gut) 32px;overflow-y:auto;display:flex;flex-direction:column;
-opacity:0;visibility:hidden;transform:translateY(-8px);
-transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
-.mnav.open{opacity:1;visibility:visible;transform:none}
-.mnav a.ml{display:flex;align-items:center;justify-content:space-between;gap:12px;
-padding:16px 0;border-bottom:1px solid var(--line);
-font-family:var(--serif);font-size:27px;line-height:1.15}
-.mnav a.ml::after{content:"→";font-family:var(--sans);font-size:15px;color:var(--text-3);flex:none}
-.mnav .btn{margin-top:26px;width:100%}
-.mnav__foot{margin-top:auto;padding-top:26px;font-family:var(--mono);font-size:10.5px;
-letter-spacing:.06em;color:var(--text-3);line-height:2}
-@media(min-width:1020px){.mnav{display:none}}
-
-/* ══ FOOTER ══ */
-.foot{background:var(--dk-2);color:var(--on-dk-2);padding:48px 0 28px;position:relative;z-index:1}
-@media(min-width:760px){.foot{padding:72px 0 40px}}
-.foot__grid{display:grid;gap:30px}
-@media(min-width:580px){.foot__grid{grid-template-columns:1fr 1fr;gap:34px}}
-@media(min-width:960px){.foot__grid{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px}}
-.foot__brand{grid-column:1/-1}
-@media(min-width:960px){.foot__brand{grid-column:auto}}
-.foot .nav__mark{color:#FFF}
-.foot .dot{background:#FFF}
-.foot h2{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
-color:var(--on-dk-3);font-weight:400;margin-bottom:14px}
-.foot ul{font-size:14px}
-@media(min-width:760px){.foot ul{font-size:14.5px}}
-.foot ul a{color:var(--on-dk-2);display:block;padding:9px 0}
-@media(hover:hover){.foot ul a:hover{color:#FFF}}
-.foot__blurb{font-size:14px;line-height:1.7;max-width:34ch;margin-top:12px}
-.foot__mail{display:inline-block;margin-top:12px;font-size:14px;color:#FFF;
-border-bottom:1px solid var(--line-dk-2);padding:6px 0 4px}
-.foot__base{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-dk);
-display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;
-font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--on-dk-3)}
-@media(min-width:760px){.foot__base{margin-top:56px;padding-top:24px;font-size:10.5px}}
-
-.js .rise{opacity:0;transform:translateY(18px);
-transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.js .rise.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.js .rise{opacity:1;transform:none}}
-
-/* ══ SERVICE DETAIL ══ */
-.shd{padding:calc(var(--navh) + 32px) 0 0}
-@media(min-width:760px){.shd{padding-top:calc(var(--navh) + 52px)}}
-.crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
-color:var(--text-3);margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.crumb a{color:var(--text-3);display:inline-block;padding:6px 0;min-height:24px}
-@media(hover:hover){.crumb a:hover{color:var(--text)}}
-.shd__grid{display:grid;gap:32px;align-items:start}
-@media(min-width:1020px){.shd__grid{grid-template-columns:1.25fr .75fr;gap:64px}}
-.shd h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,8vw,68px);
-line-height:1.03;letter-spacing:-.018em;max-width:15ch}
-.shd__lede{margin-top:20px;font-size:16.5px;line-height:1.75;color:var(--text-2);max-width:56ch}
-@media(min-width:760px){.shd__lede{margin-top:26px;font-size:18.5px}}
-.shd__lede + .shd__lede{margin-top:13px}
-.shd__cta{display:flex;flex-direction:column;gap:10px;margin-top:28px}
-@media(min-width:540px){.shd__cta{flex-direction:row;flex-wrap:wrap;gap:14px;margin-top:34px}}
-
-/* quick facts card */
-.qf{border:1px solid var(--line-2);border-radius:16px;background:var(--bg-3);padding:24px 22px}
-@media(min-width:760px){.qf{border-radius:20px;padding:28px 26px}}
-.qf__h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
-text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
-.qf dl{border-top:1px solid var(--line)}
-.qf dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
-padding:12px 0;border-bottom:1px solid var(--line)}
-.qf dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
-text-transform:uppercase;color:var(--text-3);flex:none}
-.qf dd{font-size:14.5px;text-align:right;font-weight:500}
-
-/* sections */
-.sec{padding-block:clamp(52px,9vw,110px);position:relative;z-index:1}
-.sec--tint{background:var(--bg-2);border-block:1px solid var(--line)}
-.sec--dark{background:var(--dk);color:var(--on-dk)}
-.sec--dark .eyebrow{color:var(--on-dk-3)}
-.sec--dark .eyebrow::before{background:var(--line-dk-2)}
-.sec--dark .lede{color:var(--on-dk-2)}
-.sec--dark .btn--ghost{border-color:var(--line-dk-2);color:var(--on-dk)}
-@media(hover:hover){.sec--dark .btn--ghost:hover{border-color:#FFF}}
-.shead{display:grid;gap:16px;margin-bottom:32px}
-@media(min-width:900px){.shead{grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:44px}}
-
-/* problem cards */
-.probs{display:grid;gap:16px;counter-reset:p}
-@media(min-width:820px){.probs{grid-template-columns:repeat(3,1fr);gap:20px}}
-.pb{counter-increment:p;border:1px solid var(--line-2);border-radius:16px;background:var(--bg-3);
-padding:26px 22px;position:relative;overflow:hidden;
-transition:transform .3s var(--spring),border-color .3s,box-shadow .3s}
-@media(min-width:760px){.pb{border-radius:20px;padding:32px 28px}}
-@media(hover:hover){.pb:hover{transform:translateY(-5px);border-color:var(--line-3);
-box-shadow:0 20px 48px rgba(0,0,0,.09)}}
-.pb::after{content:"0" counter(p);position:absolute;top:14px;right:20px;
-font-family:var(--serif);font-style:italic;font-size:46px;color:rgba(0,0,0,.06);line-height:1}
-.pb__t{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;
-margin-bottom:11px;max-width:16ch;position:relative}
-.pb p{font-size:14.5px;line-height:1.75;color:var(--text-2)}
-
-/* deliverables list */
-.dlv{border-top:1px solid var(--line-dk)}
-.dlv li{position:relative;padding:20px 0 20px 30px;border-bottom:1px solid var(--line-dk)}
-@media(min-width:760px){.dlv li{padding:22px 0 22px 34px}}
-.dlv li::before{content:"✓";position:absolute;left:0;top:21px;color:var(--on-dk);font-size:14px}
-@media(min-width:760px){.dlv li::before{top:23px}}
-.dlv__t{font-size:17px;font-weight:500;letter-spacing:-.012em;color:var(--on-dk);margin-bottom:7px}
-@media(min-width:760px){.dlv__t{font-size:18.5px}}
-.dlv p{font-size:14.5px;line-height:1.75;color:var(--on-dk-2);max-width:60ch}
-@media(min-width:760px){.dlv p{font-size:15px}}
-
-.tlink{display:inline-block;color:inherit;border-bottom:1px solid var(--line-2);
-padding:3px 0 2px;min-height:24px}
-@media(hover:hover){.tlink:hover{border-color:var(--dk)}}
-
-/* not-included */
-.nots{border-top:1px solid var(--line-2)}
-.nots li{position:relative;padding:15px 0 15px 28px;border-bottom:1px solid var(--line-2);
-font-size:15px;line-height:1.7;color:var(--text-2)}
-@media(min-width:760px){.nots li{font-size:15.5px;padding-left:30px}}
-.nots li::before{content:"✕";position:absolute;left:0;top:15px;color:var(--text-3);font-size:13px}
-.nots b{color:var(--text);font-weight:500}
-
-/* process steps */
-.steps{display:grid;gap:14px;counter-reset:s}
-@media(min-width:640px){.steps{grid-template-columns:1fr 1fr;gap:18px}}
-@media(min-width:1140px){.steps{grid-template-columns:repeat(5,1fr)}}
-.st{counter-increment:s;border:1px solid var(--line-2);border-radius:14px;background:var(--bg-3);
-padding:22px 18px;transition:transform .3s var(--spring),border-color .3s,box-shadow .3s}
-@media(min-width:760px){.st{border-radius:18px;padding:26px 22px}}
-@media(hover:hover){.st:hover{transform:translateY(-4px);border-color:var(--line-3);
-box-shadow:0 18px 42px rgba(0,0,0,.08)}}
-.st__n{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--text-3);margin-bottom:11px}
-.st__t{font-size:16.5px;margin-bottom:7px}
-.st p{font-size:13.5px;line-height:1.7;color:var(--text-2)}
-
-/* pricing rows */
-.prc{border-top:1px solid var(--line-2)}
-.prc > div{display:grid;gap:6px;padding:20px 0;border-bottom:1px solid var(--line-2)}
-@media(min-width:760px){.prc > div{grid-template-columns:minmax(0,1fr) 150px 130px;
-gap:28px;align-items:baseline}}
-.prc__t{font-size:16.5px;font-weight:500;letter-spacing:-.012em}
-.prc__d{font-size:14px;line-height:1.7;color:var(--text-2)}
-@media(min-width:760px){.prc__d{grid-column:1}}
-.prc__p{font-family:var(--sans);font-weight:500;font-size:19px;letter-spacing:-.02em;
-font-variant-numeric:tabular-nums}
-.prc__w{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
-text-transform:uppercase;color:var(--text-3)}
-@media(min-width:760px){.prc__p,.prc__w{text-align:right}}
-
-/* related work */
-.rel{display:grid;gap:16px}
-@media(min-width:760px){.rel{grid-template-columns:repeat(3,1fr);gap:22px}}
-.rc{border:1px solid var(--line-2);border-radius:14px;background:var(--bg-3);overflow:hidden;
-display:flex;flex-direction:column;
-transition:transform .3s var(--spring),border-color .3s,box-shadow .3s}
-@media(min-width:760px){.rc{border-radius:18px}}
-@media(hover:hover){.rc:hover{transform:translateY(-5px);border-color:var(--line-3);
-box-shadow:0 20px 48px rgba(0,0,0,.1)}
-.rc:hover .rc__go{color:var(--dk)}}
-.rc__shot{aspect-ratio:16/10;background:linear-gradient(150deg,var(--bg-4),var(--bg-2));
-display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;
-font-family:var(--mono);font-size:9.5px;color:var(--text-3);border-bottom:1px solid var(--line)}
-.rc__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
-color:var(--text-2);background:var(--bg-2);border:1px solid var(--line-2);
-border-radius:100px;padding:4px 10px;white-space:nowrap}
-.tag--solid{color:#FAFAFA;background:var(--dk);border-color:var(--dk)}
-.rc__t{font-size:17.5px}
-.rc__d{font-size:13.5px;line-height:1.65;color:var(--text-2)}
-.rc__go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:9.5px;
-letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);transition:color .25s}
-
-/* faq */
-.faq{border-top:1px solid var(--line-2)}
-.faq details{border-bottom:1px solid var(--line-2)}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
-justify-content:space-between;gap:18px;padding:20px 0;min-height:48px;
-font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
-@media(min-width:760px){.faq summary{font-size:18.5px;padding:23px 0}}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--mono);font-size:19px;font-weight:400;
-color:var(--text-3);flex:none;line-height:1.2;transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-@media(hover:hover){.faq summary:hover::after{color:var(--dk)}}
-.faq__a{padding:0 0 22px;max-width:66ch}
-.faq__a p{font-size:15px;line-height:1.8;color:var(--text-2)}
-.faq__a p + p{margin-top:11px}
-.faq__a a{border-bottom:1px solid var(--line-2);display:inline-block;padding:2px 0 1px}
-@media(hover:hover){.faq__a a:hover{border-color:var(--dk)}}
-
-/* cta */
-.cta{background:var(--dk);color:var(--on-dk);position:relative;overflow:hidden;
-padding-block:clamp(58px,11vw,120px)}
-.cta::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-width:min(880px,160vw);aspect-ratio:1;border-radius:50%;
-background:radial-gradient(circle,rgba(255,255,255,.07),transparent 64%);
-filter:blur(40px);pointer-events:none}
-.cta__in{position:relative;text-align:center;max-width:720px;margin-inline:auto}
-.cta .eyebrow{justify-content:center;color:var(--on-dk-3)}
-.cta .eyebrow::before{background:var(--line-dk-2)}
-.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,64px);line-height:1.05}
-.cta h2 em{font-style:italic;color:var(--on-dk-3)}
-.cta p{margin:20px auto 0;color:var(--on-dk-2);font-size:16px;line-height:1.7;max-width:52ch}
-@media(min-width:760px){.cta p{font-size:17.5px}}
-.cta__btns{display:flex;flex-direction:column;gap:10px;margin-top:30px}
-@media(min-width:580px){.cta__btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px}}
-.cta .btn--primary{background:#FFF;color:var(--dk)}
-.assure{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:32px}
-@media(min-width:760px){.assure{gap:12px;margin-top:42px}}
-.assure span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--on-dk-2);
-border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
-@media(min-width:760px){.assure span{font-size:11px;padding:9px 16px}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+<!-- /site:head -->
+<meta name="robots" content="index,follow">
 </head>
 <body>
+<!-- site:header (managed by tools/sync.js) -->
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="nav__in">
-    <a class="nav__mark" href="/index.html"><span class="dot" aria-hidden="true"></span>Vikas Bhadoriya</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="/work.html">Work</a>
-      <a href="#elementor">Elementor</a>
-      <a href="/services.html">Services</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/for-agencies.html">For agencies</a>
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="/" aria-label="Vikas Bhadoriya — home">
+      <span class="brand__mk" aria-hidden="true">VB</span>
+      <span class="brand__tx">Vikas Bhadoriya<small>WordPress & Elementor</small></span>
+    </a>
+    <nav class="pnav" aria-label="Primary">
+      <ul class="pnav__list">
+        <li class="pnav__item pnav__item--mega">
+          <button class="pnav__link pnav__trigger is-current" type="button" aria-expanded="false" aria-controls="mega-services" data-mega-trigger>Services<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4l3 3 3-3"/></svg></button>
+        </li>
+        <li class="pnav__item"><a class="pnav__link" href="/work.html">Work</a></li>
+        <li class="pnav__item"><a class="pnav__link" href="/for-agencies.html">For agencies</a></li>
+        <li class="pnav__item"><a class="pnav__link" href="/about.html">About</a></li>
+        <li class="pnav__item"><a class="pnav__link" href="/contact.html">Contact</a></li>
+      </ul>
     </nav>
-    <a class="btn btn--primary nav__cta" href="/book.html">Book a review</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
-      <span></span><span></span>
-    </button>
+    <a class="btn btn--primary hdr__cta" href="/book.html">Book a review <span class="ar" aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </div>
+
+  <div class="mega" id="mega-services">
+    <div class="mega__in">
+      <div class="mtabs">
+        <p class="mtabs__k" id="mtabs-label">Services</p>
+        <div role="tablist" aria-orientation="vertical" aria-labelledby="mtabs-label">
+          <button class="mtab" type="button" role="tab" id="mt-build" aria-controls="mp-build" aria-selected="false" tabindex="-1" data-mtab>
+            <span class="mg__ic mg__ic--build" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+            <span class="mtab__tx"><b>WordPress development</b><small>5 services</small></span>
+            <svg class="mtab__ar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+          </button>
+          <button class="mtab" type="button" role="tab" id="mt-elementor" aria-controls="mp-elementor" aria-selected="false" tabindex="-1" data-mtab>
+            <span class="mg__ic mg__ic--elementor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+            <span class="mtab__tx"><b>Elementor</b><small>3 services</small></span>
+            <svg class="mtab__ar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+          </button>
+          <button class="mtab" type="button" role="tab" id="mt-commerce" aria-controls="mp-commerce" aria-selected="false" tabindex="-1" data-mtab>
+            <span class="mg__ic mg__ic--commerce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+            <span class="mtab__tx"><b>Commerce</b><small>3 services</small></span>
+            <svg class="mtab__ar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+          </button>
+          <button class="mtab" type="button" role="tab" id="mt-care" aria-controls="mp-care" aria-selected="true" tabindex="0" data-mtab>
+            <span class="mg__ic mg__ic--care" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4"/></svg></span>
+            <span class="mtab__tx"><b>Speed, migration &amp; care</b><small>4 services</small></span>
+            <svg class="mtab__ar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+          </button>
+          <button class="mtab" type="button" role="tab" id="mt-advanced" aria-controls="mp-advanced" aria-selected="false" tabindex="-1" data-mtab>
+            <span class="mg__ic mg__ic--advanced" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+            <span class="mtab__tx"><b>Headless &amp; API</b><small>3 services</small></span>
+            <svg class="mtab__ar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mpanels">
+        <div class="mpanel" role="tabpanel" id="mp-build" aria-labelledby="mt-build" hidden>
+          <div class="mpanel__head"><p class="mpanel__t">WordPress development</p><p>New builds and custom code — from a business site to a system nothing off the shelf handles.</p></div>
+          <div class="mpanel__grid"><a class="mg__a" href="/services/service-wordpress-website-development.html"><b>WordPress website development</b><span>Complete builds your team can edit</span></a><a class="mg__a" href="/services/service-theme-development.html"><b>Custom theme development</b><span>Written for your site, nothing unused</span></a><a class="mg__a" href="/services/service-plugin-development.html"><b>Plugin development</b><span>Documented functionality you own</span></a><a class="mg__a" href="/services/service-custom-php-development.html"><b>Custom PHP development</b><span>Integrations and business logic</span></a><a class="mg__a" href="/services/service-gutenberg-block-development.html"><b>Gutenberg block development</b><span>Custom blocks for the block editor</span></a></div>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp-elementor" aria-labelledby="mt-elementor" hidden>
+          <div class="mpanel__head"><p class="mpanel__t">Elementor</p><p>My primary build environment. Design files rebuilt to spec, custom widgets in PHP, performance handled properly.</p></div>
+          <div class="mpanel__grid"><a class="mg__a" href="/services/service-figma-to-elementor.html"><b>Figma to Elementor</b><span>Your design file rebuilt to spec, not approximated</span></a><a class="mg__a" href="/services/service-figma-to-elementor.html"><b>XD, PSD &amp; Sketch to Elementor</b><span>The same process from any design file</span></a><a class="mg__a" href="/services/service-custom-elementor-widgets.html"><b>Custom Elementor widgets</b><span>One PHP widget, not an addon pack</span></a></div>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp-commerce" aria-labelledby="mt-commerce" hidden>
+          <div class="mpanel__head"><p class="mpanel__t">Commerce</p><p>Stores with real requirements — configurable products, verification steps, digital delivery, unusual checkouts.</p></div>
+          <div class="mpanel__grid"><a class="mg__a" href="/services/service-woocommerce-store-development.html"><b>WooCommerce store development</b><span>Stores built around how you sell</span></a><a class="mg__a" href="/services/service-woocommerce-store-development.html"><b>WooCommerce customisation</b><span>Pricing rules, subscriptions, checkout fields</span></a><a class="mg__a" href="/services.html#shopify"><b>Shopify development</b><span>Theme customisation and Liquid sections</span></a></div>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp-care" aria-labelledby="mt-care">
+          <div class="mpanel__head"><p class="mpanel__t">Speed, migration &amp; care</p><p>Work on sites that already exist. Diagnosis first, in writing, before anyone commits to a rebuild.</p></div>
+          <div class="mpanel__grid"><a class="mg__a" href="/services/service-speed-optimization.html"><b>Speed optimisation</b><span>Diagnosis first, fixes on staging</span></a><a class="mg__a" href="/services/service-wordpress-migration.html"><b>WordPress migration</b><span>Host moves without downtime</span></a><a class="mg__a" href="/services/service-rescue-audit.html" aria-current="page"><b>Rescue audit</b><span>Take over an abandoned build</span></a><a class="mg__a" href="/services/service-website-maintenance.html"><b>Website maintenance</b><span>Tested updates and monitoring</span></a></div>
+        </div>
+        <div class="mpanel" role="tabpanel" id="mp-advanced" aria-labelledby="mt-advanced" hidden>
+          <div class="mpanel__head"><p class="mpanel__t">Headless &amp; API</p><p>WordPress as a content backend for a separate frontend, and the custom field and API work that makes it possible.</p></div>
+          <div class="mpanel__grid"><a class="mg__a" href="/services/service-headless-wordpress.html"><b>Headless WordPress</b><span>WordPress behind React or Next.js</span></a><a class="mg__a" href="/services/service-headless-wordpress.html"><b>Content modelling &amp; ACF</b><span>A content model built around your data</span></a><a class="mg__a" href="/services/service-headless-wordpress.html"><b>REST API development</b><span>Custom endpoints with proper authentication</span></a></div>
+        </div>
+        <a class="mega__all" href="/services.html">All services &amp; pricing <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="mega__cta" aria-label="Start a project">
+        <p class="eyebrow">Start here</p>
+        <h3>Let's find the right fit for your project.</h3>
+        <p>Tell me what you need. I'll tell you what it would take, roughly what it would cost — and whether I'm the right person for it.</p>
+        <a class="btn btn--primary" href="/book.html">Book a review <span class="ar" aria-hidden="true">→</span></a>
+        <div class="mega__contact">
+          <a href="mailto:vikas.bh14@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>vikas.bh14@gmail.com</a>
+          <a href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>Send a project brief</a>
+        </div>
+        <p class="mega__note">Replies within one business day</p>
+      </aside>
+    </div>
   </div>
 </header>
+<div class="mega-scrim" aria-hidden="true"></div>
 
-<div class="mnav" id="mnav">
+<div class="drawer" id="drawer">
   <nav aria-label="Mobile">
-    <a class="ml" href="/work.html">Work</a>
-    <a class="ml" href="#elementor">Elementor</a>
-    <a class="ml" href="/services.html">Services</a>
-    <a class="ml" href="/about.html">About</a>
-    <a class="ml" href="/contact.html">Contact</a>
-    <a class="ml" href="/for-agencies.html">For agencies</a>
+    <ul>
+      <li class="dn__item">
+        <button class="dn__toggle" type="button" aria-expanded="false" aria-controls="dn-services" data-acc>Services<span class="pm" aria-hidden="true"></span></button>
+        <div class="dn__panel" id="dn-services" hidden>
+          <div class="dg">
+            <button class="dg__toggle" type="button" aria-expanded="false" aria-controls="dg-build" data-acc><span class="mg__ic mg__ic--build" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class="mg__t">WordPress development</span><span class="pm" aria-hidden="true"></span></button>
+            <ul class="dg__list" id="dg-build" hidden><li><a href="/services/service-wordpress-website-development.html"><b>WordPress website development</b><span>Complete builds your team can edit</span></a></li><li><a href="/services/service-theme-development.html"><b>Custom theme development</b><span>Written for your site, nothing unused</span></a></li><li><a href="/services/service-plugin-development.html"><b>Plugin development</b><span>Documented functionality you own</span></a></li><li><a href="/services/service-custom-php-development.html"><b>Custom PHP development</b><span>Integrations and business logic</span></a></li><li><a href="/services/service-gutenberg-block-development.html"><b>Gutenberg block development</b><span>Custom blocks for the block editor</span></a></li></ul>
+          </div>
+          <div class="dg">
+            <button class="dg__toggle" type="button" aria-expanded="false" aria-controls="dg-elementor" data-acc><span class="mg__ic mg__ic--elementor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><span class="mg__t">Elementor</span><span class="pm" aria-hidden="true"></span></button>
+            <ul class="dg__list" id="dg-elementor" hidden><li><a href="/services/service-figma-to-elementor.html"><b>Figma to Elementor</b><span>Your design file rebuilt to spec, not approximated</span></a></li><li><a href="/services/service-figma-to-elementor.html"><b>XD, PSD &amp; Sketch to Elementor</b><span>The same process from any design file</span></a></li><li><a href="/services/service-custom-elementor-widgets.html"><b>Custom Elementor widgets</b><span>One PHP widget, not an addon pack</span></a></li></ul>
+          </div>
+          <div class="dg">
+            <button class="dg__toggle" type="button" aria-expanded="false" aria-controls="dg-commerce" data-acc><span class="mg__ic mg__ic--commerce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="mg__t">Commerce</span><span class="pm" aria-hidden="true"></span></button>
+            <ul class="dg__list" id="dg-commerce" hidden><li><a href="/services/service-woocommerce-store-development.html"><b>WooCommerce store development</b><span>Stores built around how you sell</span></a></li><li><a href="/services/service-woocommerce-store-development.html"><b>WooCommerce customisation</b><span>Pricing rules, subscriptions, checkout fields</span></a></li><li><a href="/services.html#shopify"><b>Shopify development</b><span>Theme customisation and Liquid sections</span></a></li></ul>
+          </div>
+          <div class="dg">
+            <button class="dg__toggle" type="button" aria-expanded="false" aria-controls="dg-care" data-acc><span class="mg__ic mg__ic--care" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4"/></svg></span><span class="mg__t">Speed, migration &amp; care</span><span class="pm" aria-hidden="true"></span></button>
+            <ul class="dg__list" id="dg-care" hidden><li><a href="/services/service-speed-optimization.html"><b>Speed optimisation</b><span>Diagnosis first, fixes on staging</span></a></li><li><a href="/services/service-wordpress-migration.html"><b>WordPress migration</b><span>Host moves without downtime</span></a></li><li><a href="/services/service-rescue-audit.html" aria-current="page"><b>Rescue audit</b><span>Take over an abandoned build</span></a></li><li><a href="/services/service-website-maintenance.html"><b>Website maintenance</b><span>Tested updates and monitoring</span></a></li></ul>
+          </div>
+          <div class="dg">
+            <button class="dg__toggle" type="button" aria-expanded="false" aria-controls="dg-advanced" data-acc><span class="mg__ic mg__ic--advanced" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="mg__t">Headless &amp; API</span><span class="pm" aria-hidden="true"></span></button>
+            <ul class="dg__list" id="dg-advanced" hidden><li><a href="/services/service-headless-wordpress.html"><b>Headless WordPress</b><span>WordPress behind React or Next.js</span></a></li><li><a href="/services/service-headless-wordpress.html"><b>Content modelling &amp; ACF</b><span>A content model built around your data</span></a></li><li><a href="/services/service-headless-wordpress.html"><b>REST API development</b><span>Custom endpoints with proper authentication</span></a></li></ul>
+          </div>
+          <a class="dn__all" href="/services.html">All services and pricing <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+        <li class="dn__item"><a class="dn__link" href="/work.html">Work<span aria-hidden="true">→</span></a></li>
+        <li class="dn__item"><a class="dn__link" href="/for-agencies.html">For agencies<span aria-hidden="true">→</span></a></li>
+        <li class="dn__item"><a class="dn__link" href="/about.html">About<span aria-hidden="true">→</span></a></li>
+        <li class="dn__item"><a class="dn__link" href="/contact.html">Contact<span aria-hidden="true">→</span></a></li>
+    </ul>
   </nav>
-  <a class="btn btn--primary" href="/book.html/">Book a review →</a>
-  <div class="mnav__foot">vikas.bh14@gmail.com<br>Indore, India · CET · GST · ET overlap</div>
+  <div class="drawer__cta">
+    <a class="btn btn--primary" href="/book.html">Book a review <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn btn--ghost" href="mailto:vikas.bh14@gmail.com">Email me</a>
+  </div>
+  <p class="drawer__foot"><a href="mailto:vikas.bh14@gmail.com">vikas.bh14@gmail.com</a><br>Indore, India · CET · GST · ET overlap</p>
 </div>
-
+<!-- /site:header -->
 
 <main id="main">
 
@@ -369,7 +170,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="/services/">Services</a><span aria-hidden="true">/</span>
+      <a href="/services.html">Services</a><span aria-hidden="true">/</span>
       <span aria-current="page">Rescue audit</span>
     </nav>
     <div class="shd__grid">
@@ -378,7 +179,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
         <p class="shd__lede">A half-finished site, no documentation, and credentials you're not sure you have. Before you spend anything else, find out exactly what you own and what it would take to finish it.</p>
         <p class="shd__lede">A written assessment in five working days. No obligation to hire me afterwards — the report is yours to take to whoever you like.</p>
         <div class="shd__cta">
-          <a class="btn btn--primary" href="/contact/">Start an audit <span class="ar">→</span></a>
+          <a class="btn btn--primary" href="/contact.html">Start an audit <span class="ar">→</span></a>
           <a class="btn btn--ghost" href="#pricing">What it costs</a>
         </div>
       </div>
@@ -394,6 +195,12 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
         </dl>
       </aside>
     </div>
+    <!-- site:media -->
+    <figure class="media rise">
+      <img src="/assets/img/stock/analytics-1600.webp" srcset="/assets/img/stock/analytics-800.webp 800w, /assets/img/stock/analytics-1600.webp 1600w" sizes="(min-width:1360px) 1272px, calc(100vw - 2 * var(--gut))" alt="Performance analytics charts on a laptop screen" width="1600" height="1067" loading="lazy" decoding="async">
+      <figcaption>Photo: Luke Chesser / Unsplash</figcaption>
+    </figure>
+    <!-- /site:media -->
   </div>
 </section>
 
@@ -403,7 +210,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">Why people call</p>
-        <h2 class="h2">Three versions<br>of the same call.</h2>
+        <h2 class="h2">Three versions <br>of the same call.</h2>
       </div>
       <p class="lede">Almost every rescue starts one of these three ways. What they share is that nobody can tell you the real state of the thing you've already paid for — and until someone can, every quote you get is guesswork.</p>
     </div>
@@ -430,7 +237,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">What gets checked</p>
-        <h2 class="h2">Eight areas,<br>every audit.</h2>
+        <h2 class="h2">Eight areas, <br>every audit.</h2>
       </div>
       <p class="lede">The same checklist regardless of what you think the problem is — because the reported symptom and the actual cause are usually in different places.</p>
     </div>
@@ -477,7 +284,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">The deliverable</p>
-        <h2 class="h2">What you<br>receive.</h2>
+        <h2 class="h2">What you <br>receive.</h2>
       </div>
       <p class="lede">A written report you can hand to any developer, plus a call to walk through it. Written for a business owner to act on, with a technical appendix for whoever does the work.</p>
     </div>
@@ -509,10 +316,10 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
       </div>
     </div>
 
-    <div class="shead rise" style="margin-top:56px">
+    <div class="shead rise u-mt-xl">
       <div>
         <p class="eyebrow">Scope</p>
-        <h2 class="h2">What an audit<br>isn't.</h2>
+        <h2 class="h2">What an audit <br>isn't.</h2>
       </div>
       <p class="lede">This is a diagnosis, not a treatment. Being clear about that is what keeps the price where it is.</p>
     </div>
@@ -532,7 +339,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">Pricing</p>
-        <h2 class="h2">Fixed fee,<br>credited back.</h2>
+        <h2 class="h2">Fixed fee, <br>credited back.</h2>
       </div>
       <p class="lede">If you go on to have me do the repair work, the audit fee comes off that invoice in full. If you take the report to someone else, that's a fine outcome too — it's written to be useful to any competent developer.</p>
     </div>
@@ -570,8 +377,8 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
         <p class="prc__w">48 hours</p>
       </div>
     </div>
-    <p class="rise" style="margin-top:22px;font-size:14px;color:var(--text-3);max-width:64ch">
-      Paid up front, refunded in full if I can't get sufficient access to complete the audit. Agencies auditing a client's inherited site: see <a class="tlink" href="/for-agencies/">white-label terms</a>.
+    <p class="rise u-note">
+      Paid up front, refunded in full if I can't get sufficient access to complete the audit. Agencies auditing a client's inherited site: see <a class="tlink" href="/for-agencies.html">white-label terms</a>.
     </p>
   </div>
 </section>
@@ -582,7 +389,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">Afterwards</p>
-        <h2 class="h2">Three ways<br>this ends.</h2>
+        <h2 class="h2">Three ways <br>this ends.</h2>
       </div>
       <p class="lede">Roughly a third of audits end with me doing nothing further, and that's a legitimate outcome rather than a failure. The report is the product.</p>
     </div>
@@ -609,7 +416,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
     <div class="shead rise">
       <div>
         <p class="eyebrow">Questions</p>
-        <h2 class="h2">What people ask<br>before booking.</h2>
+        <h2 class="h2">What people ask <br>before booking.</h2>
       </div>
       <p class="lede">Usually asked in a slightly panicked email. Answered here so you can decide at 11pm without waiting for a reply.</p>
     </div>
@@ -632,7 +439,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
       </details>
       <details>
         <summary>My site is down right now. Is this the right thing to buy?</summary>
-        <div class="faq__a"><p>No — get it back up first. <a class="tlink" href="/contact/">Email me</a> with "urgent" in the subject and I'll tell you whether it's something you can fix in ten minutes or something I should look at. Emergency work is billed hourly.</p><p>The audit is for understanding a site's overall state, not for firefighting.</p></div>
+        <div class="faq__a"><p>No — get it back up first. <a class="tlink" href="/contact.html">Email me</a> with "urgent" in the subject and I'll tell you whether it's something you can fix in ten minutes or something I should look at. Emergency work is billed hourly.</p><p>The audit is for understanding a site's overall state, not for firefighting.</p></div>
       </details>
       <details>
         <summary>Can I use the report to get quotes from other developers?</summary>
@@ -640,7 +447,7 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
       </details>
       <details>
         <summary>We're an agency who inherited a client's site. Does this work for us?</summary>
-        <div class="faq__a"><p>Yes, and it's a common use. White-label as standard — the report can be issued unbranded for you to pass on as your own assessment, with no contact between me and your client. <a class="tlink" href="/for-agencies/">Terms here.</a></p></div>
+        <div class="faq__a"><p>Yes, and it's a common use. White-label as standard — the report can be issued unbranded for you to pass on as your own assessment, with no contact between me and your client. <a class="tlink" href="/for-agencies.html">Terms here.</a></p></div>
       </details>
       <details>
         <summary>What if you find something serious on day one?</summary>
@@ -654,11 +461,11 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
 <section class="cta">
   <div class="wrap cta__in">
     <p class="eyebrow">Next step</p>
-    <h2>Find out what<br><em>you actually own.</em></h2>
+    <h2>Find out what <br><em>you actually own.</em></h2>
     <p>Tell me what happened and what access you have. I'll confirm what the audit can cover in your specific case before you pay anything.</p>
     <div class="cta__btns">
-      <a class="btn btn--primary" href="/contact/">Start an audit <span class="ar">→</span></a>
-      <a class="btn btn--ghost" href="/book/">Talk it through first</a>
+      <a class="btn btn--primary" href="/contact.html">Start an audit <span class="ar">→</span></a>
+      <a class="btn btn--ghost" href="/book.html">Talk it through first</a>
     </div>
     <div class="assure">
       <span>Fixed fee</span>
@@ -672,51 +479,52 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
 
 </main>
 
+<!-- site:footer (managed by tools/sync.js) -->
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
+    <div class="foot__top">
       <div class="foot__brand">
-        <p class="nav__mark"><span class="dot" aria-hidden="true"></span>Vikas Bhadoriya</p>
+        <a class="brand" href="/" aria-label="Vikas Bhadoriya — home"><span class="brand__mk" aria-hidden="true">VB</span><span class="brand__tx">Vikas Bhadoriya<small>WordPress & Elementor</small></span></a>
         <p class="foot__blurb">Independent WordPress and Elementor developer. Building for businesses across Europe, the Middle East and North America.</p>
-        <a class="foot__mail" href="mailto:vikas.bh14@gmail.com">vikas.bh14@gmail.com</a>
+        <div class="foot__actions">
+          <a class="btn btn--primary" href="/book.html">Book a review <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="mailto:vikas.bh14@gmail.com">vikas.bh14@gmail.com</a>
+        </div>
       </div>
-      <div><h2>Work</h2><ul>
-        <li><a href="/work.html">All projects</a></li>
-        <li><a href="/services.html">Services</a></li>
-        <li><a href="/for-agencies.html">For agencies</a></li>
-        <li><a href="/book.html">Book a review</a></li>
-      </ul></div>
-      <div><h2>Services</h2><ul>
-        <li><a href="/services/service-figma-to-elementor.html">Figma to Elementor</a></li>
-        <li><a href="/services/service-speed-optimization.html">Speed optimisation</a></li>
-        <li><a href="/services/service-woocommerce-store-development.html">WooCommerce Development</a></li>
-        <li><a href="/services/service-headless-wordpress.html">Headless WordPress</a></li>
-        <li><a href="/services/service-website-maintenance.html">Maintenance</a></li>
-      </ul></div>
-      <div><h2>More</h2><ul>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/for-agencies.html">For agencies</a></li>
-        <li><a href="/accessibility.html">Accessibility</a></li>
-        <li><a href="/privacy.html">Privacy</a></li>
-      </ul></div>
+      <div>
+        <p class="foot__h">Services</p>
+        <ul><li><a href="/services/service-figma-to-elementor.html">Figma to Elementor</a></li><li><a href="/services/service-woocommerce-store-development.html">WooCommerce development</a></li><li><a href="/services/service-speed-optimization.html">Speed optimisation</a></li><li><a href="/services/service-website-maintenance.html">Website maintenance</a></li><li><a href="/services/service-headless-wordpress.html">Headless WordPress</a></li><li><a href="/services.html">All services</a></li></ul>
+      </div>
+      <div>
+        <p class="foot__h">Company</p>
+        <ul><li><a href="/work.html">Work</a></li><li><a href="/about.html">About</a></li><li><a href="/for-agencies.html">For agencies</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/book.html">Book a review</a></li></ul>
+      </div>
+      <div>
+        <p class="foot__h">Legal &amp; elsewhere</p>
+        <ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/accessibility.html">Accessibility</a></li></ul>
+        <div class="foot__social">
+          <a href="https://www.linkedin.com/in/vikasbhadoriya/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-3.95v-11z"/></svg></a>
+          <a href="https://github.com/vikas-bhadoriya" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+        </div>
+      </div>
     </div>
     <div class="foot__base">
-      <span>Indore, Madhya Pradesh, India</span>
+      <span>© <time datetime="2026">2026</time> Vikas Bhadoriya · Indore, Madhya Pradesh, India</span>
       <span>9 countries · 4 regulatory environments · 8 years</span>
     </div>
   </div>
 </footer>
+<!-- /site:footer -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
-{"@type":"ListItem","position":1,"name":"Home","item":"https://example.com/"},
-{"@type":"ListItem","position":2,"name":"Services","item":"https://example.com/services/"},
-{"@type":"ListItem","position":3,"name":"Rescue audit","item":"https://example.com/services/rescue-audit/"}]},
+{"@type":"ListItem","position":1,"name":"Home","item":"https://vikas-bhadoriya.github.io/"},
+{"@type":"ListItem","position":2,"name":"Services","item":"https://vikas-bhadoriya.github.io/services.html"},
+{"@type":"ListItem","position":3,"name":"Rescue audit","item":"https://vikas-bhadoriya.github.io/services/service-rescue-audit.html"}]},
 {"@type":"Service","name":"WordPress rescue audit",
 "serviceType":"WordPress site audit and recovery assessment",
-"url":"https://example.com/services/rescue-audit/",
+"url":"https://vikas-bhadoriya.github.io/services/service-rescue-audit.html",
 "description":"A written five-day assessment of an abandoned, broken or inherited WordPress site: ownership, security, code quality, performance and two costed routes forward.",
 "provider":{"@type":"Person","name":"Vikas Bhadoriya","jobTitle":"WordPress & Elementor Developer"},
 "areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"United States"},
@@ -738,30 +546,5 @@ border:1px solid var(--line-dk-2);border-radius:100px;padding:7px 12px}
 {"@type":"Question","name":"What happens if something critical is found early?","acceptedAnswer":{"@type":"Answer","text":"Critical findings such as active malware, an exposed database or an existing compromise are reported immediately rather than held until the report is delivered."}}]}]}
 </script>
 
-<script>
-(function(){
-  var b=document.getElementById('burger'),p=document.getElementById('mnav');
-  function nclose(){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');
-    p.classList.remove('open');document.body.classList.remove('lock');}
-  function nopen(){b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Close menu');
-    p.classList.add('open');document.body.classList.add('lock');}
-  b.addEventListener('click',function(){
-    b.getAttribute('aria-expanded')==='true'?nclose():nopen();});
-  p.addEventListener('click',function(e){if(e.target.closest('a'))nclose();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')nclose();});
-  window.addEventListener('resize',function(){if(window.innerWidth>=1020)nclose();});
-
-  var m=window.matchMedia('(prefers-reduced-motion: reduce)'),
-      els=document.querySelectorAll('.rise');
-  if(m.matches||!('IntersectionObserver' in window)){
-    els.forEach(function(e){e.classList.add('in');});
-  }else{
-    var io=new IntersectionObserver(function(en){
-      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
-    },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-    els.forEach(function(e){io.observe(e);});
-  }
-})();
-</script>
 </body>
 </html>

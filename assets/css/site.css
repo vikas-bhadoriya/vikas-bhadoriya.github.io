@@ -1068,6 +1068,8 @@ h1 em,h2 em,.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;le
 .price--add .price__c>.price__r{font-size:clamp(28px,4vw,36px)}
 .price--pkg .price__c--hot>.price__r{color:#FFF}
 @media(min-width:760px){.price--add .price__c{padding:32px 32px}}
+.price__c>.price__note{display:flex;gap:10px;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--bg-2);font-size:13.5px;line-height:1.6;color:var(--text-2)}
+.price__c>.price__note::before{content:"i";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--brand);color:#FFF;font-family:var(--mono);font-size:11px;font-weight:500}
 
 /* Closing CTA band */
 .cta{background:var(--dk);color:#fff;padding-block:clamp(64px,10vw,128px);isolation:isolate}

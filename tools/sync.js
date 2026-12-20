@@ -318,7 +318,7 @@ function footer() {
     </div>
     <div class="foot__base">
       <span>© <time datetime="2026">2026</time> ${SITE.name} · Indore, Madhya Pradesh, India</span>
-      <span>9 countries · 4 regulatory environments · 8 years</span>
+      <span>8 countries · 4 regulatory environments · 8 years</span>
     </div>
   </div>
 </footer>

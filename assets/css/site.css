@@ -1068,6 +1068,14 @@ h1 em,h2 em,.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;le
 .price--add .price__c>.price__r{font-size:clamp(28px,4vw,36px)}
 .price--pkg .price__c--hot>.price__r{color:#FFF}
 @media(min-width:760px){.price--add .price__c{padding:32px 32px}}
+.price--pkg .price__c>.price__r--txt,.price--add .price__c>.price__r--txt{font-size:clamp(25px,2.5vw,30px);letter-spacing:-.02em}
+/* Line under a row of plans: extra-page price and what can change the cost */
+.pkg__extra{margin-top:20px;padding:16px 20px;border:1px solid var(--line-2);border-left:3px solid var(--brand);border-radius:12px;background:var(--bg-3);font-size:14.5px;line-height:1.65;color:var(--text-2)}
+.pkg__extra b{color:var(--text);font-weight:600}
+/* Compact rate card in a service hero, where a full "at a glance" list isn't needed */
+.qf__rate{font-size:clamp(38px,5vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.qf__rate small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--text-3)}
+.qf__txt{margin-top:12px;font-size:15px;line-height:1.65;color:var(--text-2)}
 .price__c>.price__note{display:flex;gap:10px;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--bg-2);font-size:13.5px;line-height:1.6;color:var(--text-2)}
 .price__c>.price__note::before{content:"i";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--brand);color:#FFF;font-family:var(--mono);font-size:11px;font-weight:500}
 
